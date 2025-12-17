@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Promise 🍒</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  background:#050505;
+  color:white;
+  font-family:'Poppins',sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* soft moving light */
+.bg{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 30% 30%, #ff2f6d22, transparent 45%),
+    radial-gradient(circle at 70% 70%, #ff6f9122, transparent 45%);
+  animation: drift 25s ease-in-out infinite;
+  z-index:-1;
+}
+
+@keyframes drift{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+/* content */
+.wrap{
+  max-width:720px;
+  padding:2rem;
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3rem);
+  margin-bottom:2rem;
+  opacity:0;
+  animation:fadeUp 1.4s ease forwards;
+}
+
+.line{
+  font-size:clamp(1rem,2.8vw,1.15rem);
+  color:#cccccc;
+  line-height:1.9;
+  margin-bottom:1.2rem;
+  opacity:0;
+}
+
+.line:nth-child(2){animation:fadeUp 1.4s ease forwards .8s}
+.line:nth-child(3){animation:fadeUp 1.4s ease forwards 1.6s}
+.line:nth-child(4){animation:fadeUp 1.4s ease forwards 2.4s}
+
+/* heart */
+.heart{
+  width:80px;
+  height:80px;
+  margin:3rem auto 2rem;
+  background:#ff2f6d;
+  transform:rotate(45deg);
+  animation:beat 1.5s infinite ease-in-out;
+  position:relative;
+}
+
+.heart::before,
+.heart::after{
+  content:'';
+  width:80px;
+  height:80px;
+  background:#ff2f6d;
+  border-radius:50%;
+  position:absolute;
+}
+
+.heart::before{top:-40px;left:0}
+.heart::after{left:-40px;top:0}
+
+@keyframes beat{
+  0%,100%{transform:rotate(45deg) scale(1)}
+  50%{transform:rotate(45deg) scale(1.12)}
+}
+
+/* fade animation */
+@keyframes fadeUp{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.signature{
+  margin-top:1.5rem;
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;
+  color:#ff6f91;
+  opacity:0;
+  animation:fadeUp 1.4s ease forwards 3.2s;
+}
+</style>
+</head>
+
+<body>
+
+
+<iframe
+  src="audio.html"
+  style="display:none"
+  id="audio-frame"
+></iframe>
+
+
+
+
+<div class="bg"></div>
+
+<div class="wrap">
+  <h1>A Promise</h1>
+
+  <div class="line">
+    No matter where life takes us,
+  </div>
+  <div class="line">
+    I promise to choose you —
+  </div>
+  <div class="line">
+    in calm days, in chaos,
+  </div>
+  <div class="line">
+    again and again.
+  </div>
+
+  <div class="heart"></div>
+
+  <div class="signature">
+    Cherry 🍒
+  </div>
+</div>
+
+<div id="page-transition"></div>
+
+
+<script src="assets/js/main.js"></script>
+
+
+</body>
+</html>

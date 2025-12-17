@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+</head>
+<body>
+
+<audio id="bgm" autoplay loop>
+  <source src="assets/audio/theme.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById('bgm');
+  audio.volume = 0.4;
+
+  window.addEventListener('message', e => {
+    if (e.data === 'pause') audio.pause();
+    if (e.data === 'play') audio.play();
+  });
+</script>
+
+</body>
+</html>

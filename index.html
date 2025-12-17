@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Cherry 🍒</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #060606;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+/* ===== BACKGROUND ===== */
+.bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, #ff2f6d33, transparent 40%),
+    radial-gradient(circle at 80% 80%, #ff6f9133, transparent 40%);
+  animation: bgMove 18s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes bgMove {
+  0% { transform: scale(1) translate(0,0); }
+  50% { transform: scale(1.1) translate(-2%, -3%); }
+  100% { transform: scale(1) translate(0,0); }
+}
+
+/* ===== CONTENT ===== */
+.wrapper {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.content {
+  max-width: 720px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: contentFade 1.8s ease forwards;
+  animation-delay: 0.6s;
+}
+
+@keyframes contentFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+h1 span {
+  color: #ff2f6d;
+}
+
+p {
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
+  color: #cccccc;
+  line-height: 1.8;
+  margin-bottom: 3rem;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  display: inline-block;
+  padding: 16px 46px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  color: white;
+  background: linear-gradient(135deg, #ff2f6d, #ff6f91);
+  box-shadow: 0 20px 50px rgba(255,47,109,0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 rgba(255,47,109,0.0); }
+  50% { box-shadow: 0 0 40px rgba(255,47,109,0.35); }
+  100% { box-shadow: 0 0 0 rgba(255,47,109,0.0); }
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 480px) {
+  p {
+    margin-bottom: 2.5rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<iframe
+  src="audio.html"
+  style="display:none"
+  id="audio-frame"
+></iframe>
+
+
+
+
+<div class="bg"></div>
+
+<div class="wrapper">
+  <div class="content">
+    <h1>For <span>Cherry 🍒</span></h1>
+    <p>
+      This is not a website.<br />
+      This is my heart.
+    </p>
+    <a href="letter.html" class="btn" id="startBtn" data-go="letter.html">For Cherry</a>
+  </div>
+</div>
+
+
+
+
+<div id="page-transition"></div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="assets/audio/theme.mp3" type="audio/mpeg">
+</audio>
+
+
+
+
+
+<script>
+const music = document.getElementById("music");
+const btn = document.getElementById("startBtn");
+
+let started = false;
+
+// start music on first interaction
+document.addEventListener("click", () => {
+  if (!started) {
+    music.volume = 0;
+    music.play();
+    started = true;
+
+    let vol = 0;
+    const fade = setInterval(() => {
+      vol += 0.02;
+      music.volume = Math.min(vol, 0.6);
+      if (vol >= 0.6) clearInterval(fade);
+    }, 60);
+  }
+});
+
+// smooth fade before leaving page
+btn.addEventListener("click", e => {
+  e.preventDefault();
+  document.body.style.opacity = "0";
+  setTimeout(() => {
+    window.location.href = btn.href;
+  }, 600);
+});
+</script>
+
+
+<script src="assets/js/main.js"></script>
+
+
+</body>
+</html>

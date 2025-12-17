@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dear Cherry 🍒</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#080606;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Playfair Display', serif;
+}
+
+.paper{
+  background:#f4efe9;
+  max-width:720px;
+  width:90%;
+  padding:3.5rem 3rem;
+  box-shadow:0 40px 80px rgba(0,0,0,0.35);
+  border-radius:10px;
+  animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe{
+  0%{ transform:scale(1); }
+  50%{ transform:scale(1.01); }
+  100%{ transform:scale(1); }
+}
+
+.letter{
+  font-size:clamp(1.05rem,2.5vw,1.25rem);
+  line-height:1.9;
+  color:#2b2b2b;
+  white-space:pre-wrap;
+}
+
+.cursor{
+  display:inline-block;
+  width:8px;
+  height:1.2em;
+  background:#2b2b2b;
+  margin-left:2px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink{
+  0%,50%{ opacity:1; }
+  51%,100%{ opacity:0; }
+}
+
+.footer{
+  margin-top:3rem;
+  text-align:right;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+
+.next{
+  text-decoration:none;
+  font-family:'Poppins', sans-serif;
+  font-size:0.9rem;
+  color:#ff2f6d;
+  letter-spacing:1px;
+}
+</style>
+</head>
+
+<body>
+
+<iframe
+  src="audio.html"
+  style="display:none"
+  id="audio-frame"
+></iframe>
+
+  
+
+
+
+ <div class="paper">
+  <div id="text" class="letter"></div><span class="cursor"></span>
+
+  <div class="footer" id="footer">
+    <a href="memories.html" class="next" data-go="memories.html">Our Memories →</a>
+  </div>
+ </div>
+
+
+<div id="page-transition"></div>
+
+
+<script>
+const textEl = document.getElementById("text");
+const footer = document.getElementById("footer");
+
+const letter = 
+`Dear Cherry,
+
+Some people come into our lives quietly,
+and somehow change everything.
+
+Loving you feels like finding a place
+where my heart finally knows how to rest.
+
+This letter is small,
+but what I feel for you is endless.
+
+— Yours`;
+
+let i = 0;
+const speed = 45;
+
+function type() {
+  if (i < letter.length) {
+    textEl.textContent += letter.charAt(i);
+    i++;
+    setTimeout(type, speed);
+  } else {
+    footer.style.opacity = 1;
+  }
+}
+
+setTimeout(type, 600);
+</script>
+
+
+<script src="assets/js/main.js"></script>
+
+
+</body>
+</html>

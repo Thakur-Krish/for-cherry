@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Story 🍒</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#070707;
+  color:#fff;
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+}
+
+/* subtle alive background */
+.bg{
+  position:fixed; inset:0; z-index:-1;
+  background:
+    radial-gradient(circle at 20% 20%, #ff2f6d22, transparent 40%),
+    radial-gradient(circle at 80% 80%, #ff6f9122, transparent 40%);
+  animation:bg 22s ease-in-out infinite;
+}
+@keyframes bg{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+/* page title */
+.header{
+  text-align:center;
+  padding:4rem 1.5rem 2rem;
+}
+.header h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3rem);
+}
+
+/* story sections */
+.story{
+  max-width:1100px;
+  margin:0 auto;
+}
+.scene{
+  min-height:90vh;
+  display:flex;
+  align-items:center;
+  gap:3rem;
+  padding:2rem 1.5rem;
+}
+.scene:nth-child(even){
+  flex-direction:row-reverse;
+}
+
+/* image */
+.scene .img{
+  flex:1;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 30px 70px rgba(0,0,0,.45);
+}
+.scene img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform:scale(1.05);
+  transition:transform 1.2s ease;
+}
+.scene:hover img{
+  transform:scale(1);
+}
+
+/* text */
+.scene .text{
+  flex:1;
+}
+.scene .text h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem,4vw,2.2rem);
+  margin-bottom:1rem;
+}
+.scene .text p{
+  color:#cccccc;
+  line-height:1.9;
+  font-size:clamp(0.95rem,2.5vw,1.05rem);
+}
+
+/* fade on scroll */
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 1.2s ease;
+}
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* CTA */
+.next{
+  text-align:center;
+  padding:3rem 0 4rem;
+}
+.next a{
+  color:#ff6f91;
+  text-decoration:none;
+  letter-spacing:1px;
+  font-size:.9rem;
+}
+
+/* responsive */
+@media(max-width:768px){
+  .scene{
+    flex-direction:column;
+    gap:2rem;
+  }
+  .scene:nth-child(even){
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+
+<iframe
+  src="audio.html"
+  style="display:none"
+  id="audio-frame"
+></iframe>
+
+ 
+
+
+<div class="bg"></div>
+
+<div class="header">
+  <h1>Little Moments, Big Feelings</h1>
+</div>
+
+<div class="story">
+
+  <!-- Scene 1 -->
+  <section class="scene fade">
+    <div class="img">
+      <img src="assets/images/memories/1.jpg" alt="">
+    </div>
+    <div class="text">
+      <h2>The First Look</h2>
+      <p>
+        I still remember the moment I saw you.
+        Nothing dramatic happened — and yet,
+        everything changed quietly inside me.
+      </p>
+    </div>
+  </section>
+
+  <!-- Scene 2 -->
+  <section class="scene fade">
+    <div class="img">
+      <img src="assets/images/memories/2.jpg" alt="">
+    </div>
+    <div class="text">
+      <h2>Simple Days</h2>
+      <p>
+        The best memories were never planned.
+        Just you, me, and time slowing down
+        without asking us why.
+      </p>
+    </div>
+  </section>
+
+  <!-- Scene 3 -->
+  <section class="scene fade">
+    <div class="img">
+      <img src="assets/images/memories/3.jpg" alt="">
+    </div>
+    <div class="text">
+      <h2>Your Smile</h2>
+      <p>
+        Some days were heavy,
+        but your smile always knew
+        how to make them lighter.
+      </p>
+    </div>
+  </section>
+
+  <!-- Scene 4 -->
+  <section class="scene fade">
+    <div class="img">
+      <img src="assets/images/memories/4.jpg" alt="">
+    </div>
+    <div class="text">
+      <h2>Still Choosing You</h2>
+      <p>
+        Out of all the moments,
+        this is my favorite —
+        the one where I still choose you,
+        every single time.
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<div class="next">
+  <a href="promise.html"data-go="promise.html">One Last Promise →</a>
+</div>
+
+<div id="page-transition"></div>
+
+
+<script>
+/* reveal on scroll */
+const items = document.querySelectorAll('.fade');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('show');
+    }
+  });
+},{threshold:0.25});
+items.forEach(i=>observer.observe(i));
+</script>
+
+
+<script src="assets/js/main.js"></script>
+
+
+</body>
+</html>
